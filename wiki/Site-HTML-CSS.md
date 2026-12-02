@@ -15,8 +15,11 @@ Documentation détaillée du squelette HTML et des feuilles de style modulaires.
 ## `css/tokens.css`
 - **Rôle** : Déclare dans `:root` les variables de `afe-glane-autumn.json` (`--color-primary: #327845`, `--color-secondary: #8C5C32`, `--color-text: #253D2C`, `--color-bg: #FFFFFF`, `--color-surface: #F3F4F4`, `--spacing: 24px`, `--radius: 12px`) ainsi que la réinitialisation `box-sizing: border-box` et la typographie de base.
 
-## `css/header.css`
-- **Rôle** : Met en forme `.topbar`, `.logo-cartouche`, `.nav-buttons` / `.nav-btn`, `.hero-banner`, `.hero-scrim`, `.hero-card` et `.hero-logo-badge`.
+## `css/topbar.css`
+- **Rôle** : Met en forme `.site-header`, `.topbar`, `.logo-cartouche`, `.nav-buttons` et `.nav-btn`.
+
+## `css/hero.css`
+- **Rôle** : Met en forme `.hero-banner`, `.hero-bg`, `.hero-scrim`, `.hero-card`, `.btn` et `.hero-logo-badge`.
 - **Conformité charte** : Le logo et le texte d'accueil sont toujours posés sur un cartouche opaque afin de ne jamais superposer du texte brut à une photographie chargée.
 
 ## `css/sections.css`

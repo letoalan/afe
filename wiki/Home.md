@@ -10,7 +10,8 @@ Toutes les sorties (code HTML, CSS, JavaScript et pages Wiki) sont découpées e
 ### 1. Site statique AFE Glane
 - `index.html` — Squelette HTML principal (header photo, cartouche logo, onglets, carte, galerie, footer).
 - `css/tokens.css` — Variables CSS extraites de `afe-glane-autumn.json` (`#327845`, `#8C5C32`, `#253D2C`, etc.).
-- `css/header.css` — Styles de la barre fixe, du cartouche logo, des onglets et de la bannière photo.
+- `css/topbar.css` — Styles de la barre fixe, du cartouche logo et des boutons d'onglets.
+- `css/hero.css` — Styles de la bannière photo de la Glane et du cartouche d'accueil.
 - `css/sections.css` — Styles des cartes d'accès rapide, des articles, des encadrés et des citations.
 - `css/interactive.css` — Styles de la carte, des filtres galerie, du pied de page sombre et de la lightbox.
 - `js/data-ornitho.js` — Données de l'article 1 (*La Soupape Sauvage*).
@@ -31,10 +32,13 @@ Toutes les sorties (code HTML, CSS, JavaScript et pages Wiki) sont découpées e
 - `gen/charter-parser.js` — Normalisation de la charte graphique et détection des textes modèles.
 - `gen/storymap-parser.js` — Parsing des JSON/HTML NewStoryMaps (`pages/blocks` et `steps/chapters`).
 - `gen/html-parser.js` — Parsing des pages HTML organisées standards via `DOMParser`.
-- `gen/site-templates.js` — Génération des fichiers CSS/JS modulaires pour le site exporté.
+- `gen/templates-css.js` — Génération des feuilles CSS modulaires (`tokens`, `layout`, `components`).
+- `gen/templates-js.js` — Génération des scripts JS modulaires (`render.js`, `app.js`) du site exporté.
+- `gen/templates-html.js` — Génération du squelette `index.html` du site exporté.
 - `gen/wiki-generator.js` — Génération automatique du wiki du site exporté (`<= maxLinesPerFile`).
 - `gen/bundle-builder.js` — Découpage des données en chunks `<= maxLinesPerFile` et assemblage ZIP.
-- `gen/ui-controller.js` — Contrôleur reliant dépôts, formulaire, aperçu iframe et export ZIP.
+- `gen/file-ingestor.js` — Ingestion, déduplication et routage des fichiers déposés.
+- `gen/ui-controller.js` — Contrôleur reliant formulaire charte, listes, aperçu et export ZIP.
 
 ---
 
