@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!-- =========================================================================
+     Fichier : generateur.html
+     Rôle    : Interface web de l'outil d'automatisation (<= 200 lignes).
+     Note    : La logique et les styles sont modularisés dans css/ et gen/.
+     ========================================================================= -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de site statique — NewStoryMaps &amp; HTML</title>
+  <!-- Feuille de style dédiée à l'interface du générateur -->
+  <link rel="stylesheet" href="css/generator-ui.css">
+</head>
+<body>
+  <!-- Barre supérieure avec actions globales -->
+  <header>
+    <div class="brand">
+      <div class="brand-badge">SG</div>
+      <div>
+        <h1>Générateur automatique de site statique</h1>
+        <p>Sorties pédagogiques modulaires (≤ 200 lignes/fichier), commentées et documentées en Wiki</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="index.html">Voir le site AFE Glane</a>
+      <button type="button" class="btn" id="btn-reset">Réinitialiser</button>
+      <button type="button" class="btn btn-secondary" id="btn-open-tab" disabled>Ouvrir l'aperçu</button>
+      <button type="button" class="btn btn-primary" id="btn-export-zip" disabled>Télécharger le site (.zip)</button>
+    </div>
+  </header>
+
+  <!-- Mise en page à deux colonnes : configuration à gauche, aperçu à droite -->
+  <main class="layout">
+    <section aria-label="Configuration et fichiers sources">
+      <!-- Étape 1 : Dépôt de fichiers -->
+      <div class="panel">
+        <h2>1. Importer les fichiers du projet</h2>
+        <div class="dropzone" id="dropzone">
+          <strong>Glissez-déposez vos fichiers ou un dossier ici</strong>
+          <p>
+            Sorties <code>.json</code> ou <code>.html</code> de <strong>NewStoryMaps</strong>,
+            pages <code>.html</code> organisées, charte graphique <code>.json</code>, logos et photos.
+          </p>
+          <div class="drop-btns">
+            <button type="button" class="btn btn-primary" id="btn-pick-files">Choisir des fichiers</button>
+            <button type="button" class="btn" id="btn-pick-folder">Choisir un dossier</button>
+          </div>
+          <input type="file" id="input-files" multiple hidden accept=".json,.html,.htm,.jpg,.jpeg,.png,.webp,.svg">
+          <input type="file" id="input-folder" webkitdirectory directory multiple hidden>
+        </div>
+        <div class="status-bar" id="status-bar"></div>
+      </div>
+
+      <!-- Étape 2 : Paramètres charte graphique et règle des 200 lignes -->
+      <div class="panel">
+        <h2>2. Charte graphique &amp; paramètres de sortie</h2>
+        <div class="field">
+          <label for="ch-name">Nom du projet / titre du site</label>
+          <input type="text" id="ch-name">
+        </div>
+        <div class="field">
+          <label for="ch-values">Mots-clés / valeurs</label>
+          <input type="text" id="ch-values">
+        </div>
+        <div class="field">
+          <label for="ch-desc">Description d'introduction (header)</label>
+          <textarea id="ch-desc" rows="2"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ch-primary">Couleur principale</label>
+            <div class="color-row"><input type="color" id="ch-primary"><input type="text" id="ch-primary-hex"></div>
+          </div>
+          <div class="field">
+            <label for="ch-secondary">Couleur secondaire</label>
+            <div class="color-row"><input type="color" id="ch-secondary"><input type="text" id="ch-secondary-hex"></div>
+          </div>
+          <div class="field">
+            <label for="ch-text">Couleur du texte</label>
+            <div class="color-row"><input type="color" id="ch-text"><input type="text" id="ch-text-hex"></div>
+          </div>
+          <div class="field">
+            <label for="ch-surface">Couleur de surface</label>
+            <div class="color-row"><input type="color" id="ch-surface"><input type="text" id="ch-surface-hex"></div>
+          </div>
+          <div class="field">
+            <label for="ch-font-h">Police titres</label>
+            <input type="text" id="ch-font-h">
+          </div>
+          <div class="field">
+            <label for="ch-font-b">Police corps</label>
+            <input type="text" id="ch-font-b">
+          </div>
+        </div>
+        <div class="field">
+          <label for="opt-max-lines">Nombre maximal de lignes par fichier exporté (60 à 200)</label>
+          <input type="number" id="opt-max-lines" min="60" max="200" value="200">
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="opt-clean" checked>
+          <span>Supprimer les résidus de modèle (pages vides, textes exemples de charte)</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="opt-trim-logo" checked>
+          <span>Recadrer automatiquement les marges uniformes autour des logos</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="opt-map" checked>
+          <span>Inclure la carte interactive si des coordonnées sont détectées</span>
+        </label>
+      </div>
+
+      <!-- Étape 3 : Liste des articles -->
+      <div class="panel">
+        <h2>3. Articles détectés <span class="panel-count" id="articles-count">0</span></h2>
+        <div class="item-list" id="articles-list">
+          <p class="empty-hint">Aucun article importé pour le moment.</p>
+        </div>
+      </div>
+
+      <!-- Étape 4 : Logos et sélection de la photo du header -->
+      <div class="panel">
+        <h2>4. Logos &amp; photo du header <span class="panel-count" id="photos-count">0</span></h2>
+        <div class="logos-summary" id="logos-summary">Aucun logo détecté.</div>
+        <div class="photo-grid" id="photos-grid">
+          <p class="empty-hint">Aucune photo disponible.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colonne de droite : aperçu temps réel dans une iframe isolée -->
+    <section class="preview-shell" aria-label="Aperçu en direct du site généré">
+      <div class="preview-bar">
+        <div>
+          <strong>Aperçu en direct</strong>
+          <span class="preview-meta" id="preview-meta">En attente de contenus…</span>
+        </div>
+        <button type="button" class="btn" id="btn-refresh">Actualiser l'aperçu</button>
+      </div>
+      <iframe id="preview-frame" title="Aperçu du site statique généré" sandbox="allow-scripts"></iframe>
+    </section>
+  </main>
+
+  <!-- Chargement ordonné des modules JS (compatibles file://) -->
+  <script src="gen/zip-builder.js"></script>
+  <script src="gen/image-utils.js"></script>
+  <script src="gen/charter-parser.js"></script>
+  <script src="gen/storymap-parser.js"></script>
+  <script src="gen/html-parser.js"></script>
+  <script src="gen/site-templates.js"></script>
+  <script src="gen/wiki-generator.js"></script>
+  <script src="gen/bundle-builder.js"></script>
+  <script src="gen/ui-controller.js"></script>
+</body>
+</html>

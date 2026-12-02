@@ -1,0 +1,183 @@
+/* ============================================================================
+ * Fichier : css/interactive.css
+ * Rôle    : Styles de la carte, de la galerie filtrable, du footer et lightbox.
+ * ============================================================================ */
+
+/* Conteneur encadré de la carte interactive */
+.map-wrapper {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  margin-bottom: var(--spacing);
+}
+
+/* Barre d'outils au-dessus de la carte */
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* Zone d'affichage de Leaflet ou du plan SVG hors-ligne */
+.map-canvas {
+  width: 100%;
+  height: 410px;
+  position: relative;
+  background-color: #e8efe9;
+}
+
+.offline-map-svg { width: 100%; height: 100%; display: block; }
+
+/* Titre de sous-section dans l'onglet carte/galerie */
+.gallery-heading {
+  font-size: 1.5rem;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+}
+
+/* Barre de boutons de filtrage de la galerie */
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: var(--spacing);
+}
+
+/* Bouton de filtre thématique */
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+/* Filtre actif coloré avec la couleur secondaire */
+.filter-btn.is-active {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #FFFFFF;
+}
+
+/* Grille responsive de toutes les photographies */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+/* Pied de page sur fond sombre utilisant le logo version sombre */
+.site-footer {
+  background-color: var(--color-text);
+  color: #FFFFFF;
+  padding: calc(var(--spacing) * 1.4) var(--spacing);
+  margin-top: calc(var(--spacing) * 2);
+}
+
+.footer-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing);
+}
+
+.footer-brand { display: flex; align-items: center; gap: 16px; }
+
+/* Cartouche noir adapté au fichier logo-dark.jpg */
+.footer-logo-box {
+  background-color: #000000;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-logo-box img { height: 52px; width: auto; object-fit: contain; }
+.footer-info p { margin: 2px 0; font-size: 0.92rem; color: rgba(255, 255, 255, 0.88); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.footer-link {
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.9rem;
+}
+
+.footer-link:hover { background-color: rgba(255, 255, 255, 0.12); }
+
+/* Modale d'agrandissement photo (Lightbox) */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(15, 28, 19, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox.is-open { display: flex; }
+
+.lightbox-dialog {
+  max-width: 960px;
+  width: 100%;
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.lightbox-dialog img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  background-color: #141e17;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background-color: var(--color-surface);
+}
+
+.lightbox-close {
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Adaptations pour tablettes et mobiles */
+@media (max-width: 880px) {
+  .article-grid { grid-template-columns: 1fr; }
+  .hero-logo-badge { display: none; }
+}
+
+@media (max-width: 560px) {
+  .media-pair { grid-template-columns: 1fr; }
+  .topbar-inner { padding: 10px 14px; }
+  .hero-banner { min-height: 320px; }
+}

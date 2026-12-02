@@ -1,0 +1,154 @@
+/* ============================================================================
+ * Fichier : css/generator-ui.css
+ * Rôle    : Feuille de style de l'interface web du générateur (generateur.html).
+ * ============================================================================ */
+
+/* Palette de travail claire et contrastée pour l'interface d'édition */
+:root {
+  --pri: #327845;
+  --pri-dark: #255a33;
+  --sec: #8C5C32;
+  --txt: #253D2C;
+  --muted: #5a6d5f;
+  --bg: #f6f8f6;
+  --card: #ffffff;
+  --surface: #eff3f0;
+  --border: #d5ded7;
+  --radius: 12px;
+}
+
+/* Modèle de boîte uniforme et typographie système lisible */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg); color: var(--txt); line-height: 1.55;
+}
+
+/* En-tête de l'application avec boutons d'action globaux */
+header {
+  background: var(--card); border-bottom: 2px solid var(--pri);
+  padding: 14px 24px; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 14px;
+}
+
+/* Identité visuelle de l'outil */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-badge {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--pri); color: #fff; font-weight: 800;
+  display: grid; place-items: center; font-size: 1.1rem;
+}
+.brand h1 { font-size: 1.2rem; margin: 0; color: var(--pri); }
+.brand p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.top-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* Boutons standards et variantes d'action */
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--txt);
+  font-weight: 600; font-size: 0.9rem; padding: 9px 15px; border-radius: 10px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn:hover { border-color: var(--pri); }
+.btn-primary { background: var(--pri); border-color: var(--pri); color: #fff; }
+.btn-primary:hover { background: var(--pri-dark); }
+.btn-secondary { background: var(--sec); border-color: var(--sec); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Grille principale : colonne de configuration à gauche, aperçu à droite */
+.layout {
+  max-width: 1440px; margin: 0 auto; padding: 20px;
+  display: grid; grid-template-columns: 460px minmax(0, 1fr); gap: 20px; align-items: start;
+}
+
+/* Cartes de configuration numérotées */
+.panel {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(37,61,44,0.05);
+}
+.panel h2 {
+  font-size: 1.05rem; margin: 0 0 12px; color: var(--pri);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.panel-count { font-size: 0.85rem; color: var(--muted); }
+
+/* Zone de dépôt glisser-déposer */
+.dropzone {
+  border: 2px dashed var(--pri); border-radius: var(--radius);
+  background: var(--surface); padding: 22px 16px; text-align: center;
+  transition: background 0.15s ease, border-color 0.15s ease; cursor: pointer;
+}
+.dropzone.is-dragover { background: #dfece2; border-color: var(--sec); }
+.dropzone p { margin: 6px 0; font-size: 0.9rem; color: var(--muted); }
+.drop-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+
+/* Bandeau d'état d'import ou d'export */
+.status-bar {
+  margin-top: 10px; padding: 8px 12px; border-radius: 8px;
+  background: #edf5ef; font-size: 0.85rem; color: var(--pri-dark); display: none;
+}
+.status-bar.is-visible { display: block; }
+
+/* Champs de formulaire de la charte graphique et des options */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.field input[type="text"], .field input[type="number"], .field textarea {
+  width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px;
+  font: inherit; font-size: 0.88rem; color: var(--txt);
+}
+.color-row { display: flex; align-items: center; gap: 8px; }
+.color-row input[type="color"] {
+  width: 36px; height: 32px; border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px; background: #fff;
+}
+.check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 0.86rem; margin-bottom: 8px; cursor: pointer; }
+
+/* Liste des articles réordonnables et des fichiers générés */
+.item-list { display: flex; flex-direction: column; gap: 8px; }
+.item-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+}
+.item-row input[type="text"] {
+  flex: 1; min-width: 0; border: 1px solid transparent; background: transparent;
+  font-weight: 600; font-size: 0.88rem; padding: 4px 6px; border-radius: 6px;
+}
+.item-row input[type="text"]:focus { background: #fff; border-color: var(--pri); outline: none; }
+.mini-btns { display: flex; gap: 4px; flex-shrink: 0; }
+.mini-btn {
+  border: 1px solid var(--border); background: #fff; color: var(--txt);
+  border-radius: 6px; padding: 4px 8px; font-size: 0.78rem; cursor: pointer;
+}
+.mini-btn:hover { border-color: var(--pri); }
+
+/* Grille miniature des photos avec bouton de sélection pour le header */
+.logos-summary { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 10px; }
+.photo-card {
+  border: 2px solid var(--border); border-radius: 8px; overflow: hidden;
+  background: var(--bg); font-size: 0.75rem; display: flex; flex-direction: column;
+}
+.photo-card.is-hero { border-color: var(--pri); box-shadow: 0 0 0 2px rgba(50,120,69,0.2); }
+.photo-card img { width: 100%; height: 82px; object-fit: cover; background: #e6ebe7; }
+.photo-card-body { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.photo-card-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+
+/* Cadre collant d'aperçu en direct à droite */
+.preview-shell {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 4px 16px rgba(37,61,44,0.08); position: sticky; top: 16px;
+}
+.preview-bar {
+  padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.preview-meta { font-size: 0.84rem; color: var(--muted); margin-left: 8px; }
+iframe#preview-frame { width: 100%; height: calc(100vh - 150px); min-height: 560px; border: 0; display: block; background: #fff; }
+.empty-hint { color: var(--muted); font-size: 0.88rem; margin: 0; }
+
+/* Passage en une colonne sur petits écrans */
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; }
+  .preview-shell { position: static; }
+}

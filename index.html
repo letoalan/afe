@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- =========================================================================
+     Fichier : index.html
+     Rôle    : Squelette HTML du site monopage AFE Glane (<= 200 lignes).
+     Note    : Contenu, styles et scripts sont découpés en modules pédagogiques.
+     ========================================================================= -->
+<html lang="fr">
+<head>
+  <!-- Encodage UTF-8 et adaptation aux écrans mobiles -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFE Glane — Sortie biodiversité du 2 décembre 2026</title>
+  <meta name="description" content="Compte-rendu harmonisé de la sortie AFE Glane à Saint-Junien : ornithologie, biotope d'automne et protocole Lichens Go.">
+
+  <!-- Polices de repli fidèles à la charte (Apple Chancery / Bodoni) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=Cormorant+Garamond:wght@600;700&display=swap">
+  <!-- Feuille de style Leaflet pour la carte interactive -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Feuilles CSS modulaires respectant la limite de 200 lignes par fichier -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/topbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/interactive.css">
+</head>
+<body>
+  <!-- En-tête : barre de navigation collante + bannière photo de la Glane -->
+  <header class="site-header" id="accueil">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <!-- Logo principal placé dans un cartouche opaque conforme à la charte -->
+        <a href="#accueil" class="logo-cartouche" data-tab-link="all" aria-label="Retour à l'accueil AFE Glane">
+          <img src="assets/logos/logo-primary.jpg" alt="Logo AFE Glane">
+          <span class="logo-cartouche-text">
+            <span class="logo-cartouche-title">AFE Glane</span>
+            <span class="logo-cartouche-sub">Nature · Biodiversité · Vie</span>
+          </span>
+        </a>
+
+        <!-- Boutons de navigation basculant entre vue globale et onglets -->
+        <nav class="nav-buttons" aria-label="Navigation principale">
+          <button type="button" class="nav-btn is-active" data-tab="all" aria-pressed="true">Tout le dossier</button>
+          <button type="button" class="nav-btn" data-tab="ornithologie" aria-pressed="false">1. Ornithologie</button>
+          <button type="button" class="nav-btn" data-tab="biotope" aria-pressed="false">2. Biotope &amp; Automne</button>
+          <button type="button" class="nav-btn" data-tab="lichens" aria-pressed="false">3. Protocole Lichens</button>
+          <button type="button" class="nav-btn" data-tab="carte" aria-pressed="false">Carte &amp; Galerie</button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Bannière photo de la vallée de la Glane avec cartouche éditorial opaque -->
+    <div class="hero-banner">
+      <img class="hero-bg" src="assets/photos/hero-glane.jpg" alt="La rivière Glane et sa berge d'automne à Saint-Junien">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content-wrap">
+        <div class="hero-card">
+          <span class="hero-eyebrow">Aire Fluviale Éducative · Saint-Junien</span>
+          <h1>À la découverte de la vallée de la Glane</h1>
+          <p class="hero-subtitle">
+            Reportage de terrain réalisé par les lycéens de Paul Éluard le 2 décembre 2026 :
+            observation ornithologique, étude du biotope automnal et suivi scientifique des lichens.
+          </p>
+          <div class="hero-meta">
+            <span>📍 En bas du Châtelard, Saint-Junien</span>
+            <span>📅 02 décembre 2026</span>
+            <span>🌿 Lycée Paul Éluard</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-tab-jump="ornithologie">Lire les articles</button>
+            <button type="button" class="btn btn-secondary" data-tab-jump="carte">Explorer la carte &amp; photos</button>
+          </div>
+        </div>
+        <div class="hero-logo-badge" aria-hidden="true">
+          <img src="assets/logos/logo-primary.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Corps principal : cartes d'accès rapide, articles, carte et galerie -->
+  <main class="container" id="contenu">
+    <section class="overview-strip" aria-label="Accès rapide aux ateliers">
+      <article class="stat-card" data-tab-jump="ornithologie">
+        <span class="stat-tag">Atelier 1 · La Soupape Sauvage</span>
+        <h3>Ornithologie de terrain</h3>
+        <p>Apprentissage des jumelles, repérage de leurres et fiches d'identification des oiseaux des jardins.</p>
+      </article>
+      <article class="stat-card" data-tab-jump="biotope">
+        <span class="stat-tag">Atelier 2 · Biotope &amp; Saison</span>
+        <h3>La Glane en automne</h3>
+        <p>Observation de l'eau, du sol, de la décomposition des feuilles et ressentis des participants.</p>
+      </article>
+      <article class="stat-card" data-tab-jump="lichens">
+        <span class="stat-tag">Atelier 3 · Inès &amp; Salomé</span>
+        <h3>Protocole Lichens Go</h3>
+        <p>Mesure à l'échelle à 5 carreaux aux quatre points cardinaux pour évaluer la qualité du milieu.</p>
+      </article>
+    </section>
+
+    <!-- Point de montage où js/render.js injecte les 3 articles élèves -->
+    <div id="articles-mount"></div>
+
+    <!-- Section 4 : Carte interactive et photothèque filtrable -->
+    <section class="tab-panel is-visible" id="carte" data-panel="carte" aria-labelledby="title-carte">
+      <div class="article-section">
+        <div class="section-header">
+          <div>
+            <span class="section-badge">Localisation &amp; Photothèque</span>
+            <h2 id="title-carte">Carte interactive de la vallée de la Glane &amp; galerie</h2>
+          </div>
+          <span class="section-date">45.904° N, 0.903° E · Saint-Junien</span>
+        </div>
+
+        <div class="map-wrapper">
+          <div class="map-toolbar">
+            <span><strong>3 points relevés</strong> sur le site de l'AFE Glane (articles 1, 2 et 3)</span>
+            <button type="button" class="btn btn-secondary" id="map-reset-btn">Recentrer la carte</button>
+          </div>
+          <div id="glane-map" class="map-canvas" role="region" aria-label="Carte des observations AFE Glane"></div>
+        </div>
+
+        <h3 class="gallery-heading">Galerie complète du 2 décembre 2026</h3>
+        <div class="gallery-filters" role="group" aria-label="Filtrer les photographies par thème">
+          <button type="button" class="filter-btn is-active" data-filter="all">Toutes (12)</button>
+          <button type="button" class="filter-btn" data-filter="glane">Glane &amp; Biotope (5)</button>
+          <button type="button" class="filter-btn" data-filter="ornitho">Ornithologie (3)</button>
+          <button type="button" class="filter-btn" data-filter="lichens">Lichens Go (4)</button>
+        </div>
+        <!-- Point de montage où js/render.js injecte les 12 vignettes -->
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page sombre utilisant la variante sombre du logo -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-box">
+          <img src="assets/logos/logo-dark.jpg" alt="Logo AFE Glane version fond sombre">
+        </div>
+        <div class="footer-info">
+          <p><strong>AFE Glane</strong> — Lycée Paul Éluard · Saint-Junien</p>
+          <p>Sortie du 2 décembre 2026 · Charte graphique automnale harmonisée</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a class="footer-link" href="#accueil" data-tab-link="all">Haut de page</a>
+        <a class="footer-link" href="generateur.html">Outil générateur de site</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale lightbox pour l'agrandissement des photographies -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Agrandissement photographique">
+    <div class="lightbox-dialog">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close">Fermer (Échap)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts externes puis données et modules locaux (compatibles file://) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/data-ornitho.js"></script>
+  <script src="js/data-biotope.js"></script>
+  <script src="js/data-lichens.js"></script>
+  <script src="js/data-media.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/lightbox.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

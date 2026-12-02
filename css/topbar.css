@@ -1,0 +1,126 @@
+/* ============================================================================
+ * Fichier : css/topbar.css
+ * Rôle    : Met en page la barre de navigation fixe, le logo et les onglets.
+ * ============================================================================ */
+
+/* Conteneur global de l'en-tête avec filet inférieur vert */
+.site-header {
+  position: relative;
+  color: var(--color-text);
+  border-bottom: 3px solid var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+/* Barre supérieure collante (reste visible pendant le défilement) */
+.topbar {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(8px);
+}
+
+/* Centrage horizontal de la barre supérieure */
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px var(--spacing);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Cartouche opaque autour du logo (respecte la règle clearSpace) */
+.logo-cartouche {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--color-logo-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 8px 16px;
+  text-decoration: none;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Légère élévation au survol du cartouche logo */
+.logo-cartouche:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Conserve les proportions exactes du logo sans le déformer */
+.logo-cartouche img {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Empilement vertical du titre et de la devise dans le cartouche */
+.logo-cartouche-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+/* Titre et sous-titre du projet dans la barre de navigation */
+.logo-cartouche-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.logo-cartouche-sub {
+  font-size: 0.78rem;
+  color: var(--color-secondary);
+  letter-spacing: 0.03em;
+}
+
+/* Conteneur souple des boutons de navigation par onglets */
+.nav-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Style de base d'un bouton de navigation */
+.nav-btn {
+  appearance: none;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+
+/* Retour visuel au survol d'un onglet inactif */
+.nav-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+/* État actif mettant en valeur la section sélectionnée */
+.nav-btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Contour clavier accessible pour tous les boutons interactifs */
+.nav-btn:focus-visible, .btn:focus-visible, .filter-btn:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}

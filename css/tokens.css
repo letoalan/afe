@@ -1,0 +1,80 @@
+/* ============================================================================
+ * Fichier : css/tokens.css
+ * Rôle    : Déclare les variables CSS issues de afe-glane-autumn.json.
+ * Objectif: Centraliser couleurs, polices, espacements et rayons du site.
+ * ============================================================================ */
+
+:root {
+  /* Couleur principale de la charte (vert forêt de la Glane) */
+  --color-primary: #327845;
+  /* Variante plus sombre utilisée au survol des boutons principaux */
+  --color-primary-dark: #255a33;
+  /* Couleur secondaire de la charte (brun automne / écorce) */
+  --color-secondary: #8C5C32;
+  /* Couleur principale du texte pour un contraste élevé sur fond clair */
+  --color-text: #253D2C;
+  /* Couleur atténuée pour les métadonnées et légendes */
+  --color-muted: #55685a;
+  /* Couleur de fond générale des pages */
+  --color-bg: #FFFFFF;
+  /* Couleur de surface pour les cartes, encadrés et boutons secondaires */
+  --color-surface: #F3F4F4;
+  /* Fond exact du logo principal pour l'intégrer sans bordure visible */
+  --color-logo-bg: #F4F3EF;
+  /* Couleur discrète pour les bordures et séparateurs */
+  --color-border: #dce2dd;
+
+  /* Famille de police des titres (avec repli serif élégant) */
+  --font-heading: 'Apple Chancery', 'Cormorant Garamond', Georgia, serif;
+  /* Famille de police du corps de texte */
+  --font-body: 'Bodoni Moda', 'Bodoni MT', Bodoni, Georgia, serif;
+
+  /* Taille de référence des titres de section (32px dans la charte) */
+  --heading-size: 32px;
+  /* Taille de référence du texte courant (16px dans la charte) */
+  --body-size: 16px;
+  /* Unité d'espacement de la charte (24px) */
+  --spacing: 24px;
+  /* Rayon d'arrondi standard des cartes et boutons (12px) */
+  --radius: 12px;
+  /* Ombre légère pour détacher les cartes du fond */
+  --shadow-sm: 0 2px 8px rgba(37, 61, 44, 0.08);
+  /* Ombre moyenne pour les éléments survolés et cartouches */
+  --shadow-md: 0 10px 28px rgba(37, 61, 44, 0.12);
+}
+
+/* Applique le modèle de boîte border-box à tous les éléments */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Active un défilement fluide lors des clics sur la navigation */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Styles de base du document (police, couleurs, interligne lisible) */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Empêche toute image de déborder de son conteneur */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Applique la typographie d'en-tête aux titres H1 à H4 */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+  line-height: 1.25;
+  margin-top: 0;
+}
